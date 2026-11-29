@@ -67,7 +67,7 @@
           <li>如果你使用 Apple 或 Google 登入，我們會在位於馬德里的伺服器（Google Cloud）上為你建立 Nippon2Go 帳號。帳號會保存一個來自 Apple 或 Google 的識別碼和你的名字，絕不會保存你的電子郵件地址。</li>
           <li>有了帳號，你就可以備份你的旅程，也可以與最多七位旅伴共享一趟旅程。只有在這些情況下，該旅程才會儲存在我們的伺服器上；共享行程中的每個人都能看到這趟旅程，以及所有成員的名字。</li>
           <li>我們的地點伺服器會將 Google 地點和飯店的請求轉送給 Google、在你刪除以「使用 Apple 登入」建立的帳號時撤銷「使用 Apple 登入」的授權，並計算我們網站下載頁面的造訪次數。它不會保存你的旅程、你的飯店搜尋，或任何來自 Apple 的代碼或權杖。</li>
-          <li>App 不顯示廣告，從不請求追蹤你的許可，也從不讀取你 iPhone 的廣告識別碼，我們也絕不出售你的資料。只有在你同意的情況下，App 才會將匿名使用統計傳送給 PostHog 位於歐盟的伺服器，讓我們知道該改善什麼，並在 iPhone 上告知 Meta（Instagram 和 Facebook）你已安裝 App，以及你點選的預訂與購買連結，以衡量我們的廣告成效；你隨時可以在「個人檔案 → 隱私」更改你的回答。我們的網站會載入我們的聯盟行銷網路 Travelpayouts 的指令碼，網站的下載頁面會在不使用 Cookie 的情況下計算造訪次數；其中 nippon2go.com/app/ 這個頁面還會使用 Google Analytics，但僅限你接受時（請參閱第 6 節）。</li>
+          <li>App 不顯示廣告，從不請求追蹤你的許可，也從不讀取你 iPhone 的廣告識別碼，我們也絕不出售你的資料。只有在你同意的情況下，App 才會將匿名使用統計傳送給 PostHog 位於歐盟的伺服器，讓我們知道該改善什麼，並在 iPhone 上告知 Meta（Instagram 和 Facebook）你已安裝 App、你何時開啟 App，以及你點選的預訂與購買連結，以衡量我們的廣告成效；你隨時可以在「個人檔案 → 隱私」更改你的回答。我們的網站會載入我們的聯盟行銷網路 Travelpayouts 的指令碼，網站的下載頁面會在不使用 Cookie 的情況下計算造訪次數；其中 nippon2go.com/app/ 這個頁面還會使用 Google Analytics，但僅限你接受時（請參閱第 6 節）。</li>
           <li>你隨時可以在 App 中刪除帳號；如果是 Google 帳號，也可以在我們的網站上刪除。這會從我們的伺服器刪除你的帳號和備份，並讓你退出所有共享行程。</li>
           <li>部分功能會使用 Apple、Google 和 Wikimedia 的服務，這些服務會依照各自的隱私權政策處理資料。</li>
         </ul>
@@ -158,9 +158,9 @@
 
       <h3 id="meta">透過 Meta 衡量我們的廣告成效（iPhone，僅限你同意時）</h3>
       <p>我們在 Instagram 和 Facebook 上刊登 Nippon2Go 的廣告。為了知道這些廣告帶來多少次安裝、以及多少次點選合作夥伴的連結，並讓 Meta 能把廣告顯示給比較可能覺得 App 有用的人，iPhone 版 App 從 3.1.2 版開始包含 Meta 的軟體（iOS 版 Facebook SDK）。只有在你於該版本或更新版本中對統計問題回答同意，或開啟<strong>個人檔案 → 隱私 → 匿名統計</strong>時，它才會啟動。如果你在較早的版本中已經同意，App 會繼續只傳送 PostHog 統計，直到你關閉再重新開啟該開關、再次同意為止。Android 版 App 不包含這個軟體。</p>
-      <p>如果你同意，App 會告知 Meta（Meta Platforms Ireland Ltd.）App 已安裝在你的 iPhone 上（只告知一次），並在你每次點選我們合作夥伴（Booking.com、Klook、Skyscanner、Airalo、IATI 或 Preply）的連結時，告知是哪一個合作夥伴以及哪一種連結（例如「Skyscanner，機票」），但絕不包含網址、你的搜尋內容或日期。Meta 的軟體會加上你手機的技術資訊，例如 iPhone 型號、iOS 版本、App 版本、手機的語言和時區，以及它在你 iPhone 上建立的隨機識別碼；和任何網路伺服器一樣，Meta 也會收到你手機的 IP 位址。它的自動事件記錄、額外資料收集和當機報告都已關閉，因此 App 不會再把你在 App 中的其他操作告訴 Meta。</p>
+      <p>如果你同意，App 會告知 Meta（Meta Platforms Ireland Ltd.）App 已安裝在你的 iPhone 上（只告知一次）；在你每次開啟 App 時，告知你開啟了 App 以及上一次使用了多久；並在你每次點選我們合作夥伴（Booking.com、Klook、Skyscanner、Airalo、IATI 或 Preply）的連結時，告知是哪一個合作夥伴以及哪一種連結（例如「Skyscanner，機票」），但絕不包含網址、你的搜尋內容或日期。Meta 的軟體會加上你手機的技術資訊，例如 iPhone 型號、iOS 版本、App 版本、手機的語言和時區，以及它在你 iPhone 上建立的隨機識別碼；和任何網路伺服器一樣，Meta 也會收到你手機的 IP 位址。它的自動事件記錄、額外資料收集和當機報告都已關閉，因此 App 不會再把你在 App 中的其他操作告訴 Meta。</p>
       <p>App 從不請求追蹤你的許可（App Tracking Transparency），也從不讀取你 iPhone 的廣告識別碼（IDFA）；我們也絕不會把你的姓名、電子郵件、帳號、你輸入的內容、你的行程或你的位置傳送給 Meta。Meta 會依照其<a href="https://www.facebook.com/privacy/policy/" rel="noopener">隱私政策</a>，使用這些資訊來衡量我們的廣告成效（只向我們顯示總數，例如某則廣告帶來多少次安裝），並更好地投放廣告；Meta 可能會在歐盟以外的地區（包括美國）處理這些資訊。</p>
-      <p>如果你關閉統計，App 會停止把你點選的連結告知 Meta，並從下次開啟起不再啟動 Meta 的軟體。由於已傳送的資料不會與你的姓名或電子郵件連結，我們無法分辨哪些是你的。</p>
+      <p>如果你關閉統計，App 會停止把你開啟 App 的情況和你點選的連結告知 Meta，並從下次開啟起不再啟動 Meta 的軟體。由於已傳送的資料不會與你的姓名或電子郵件連結，我們無法分辨哪些是你的。</p>
 
       <h3>Travelpayouts（僅限本網站，不含 App）</h3>
       <p>nippon2go.com 網站會載入我們合作的聯盟行銷網路 Travelpayouts 的指令碼，用來確認網站歸我們所有，並管理聯盟行銷連結。當你開啟網頁時，你的瀏覽器會從 Travelpayouts 的伺服器下載這個指令碼，這些伺服器會收到技術資料，例如你的 IP 位址、你的瀏覽器，以及你正在瀏覽的網頁。這個指令碼可以將部分旅遊服務的連結轉換為聯盟行銷連結，讓 Travelpayouts 能記錄點擊，並在你完成預訂時支付我們一小筆佣金，你不需支付額外費用。Travelpayouts 可能會為此使用 Cookie 或類似技術。它會依照自己的<a href="https://www.travelpayouts.com/en/privacy" target="_blank" rel="noopener">隱私權政策</a>處理這些資料。Nippon2Go App 不包含這個指令碼。</p>
@@ -180,7 +180,7 @@
 
       <h2>8. 我們不做的事</h2>
       <ul>
-        <li>App 不顯示廣告，從不請求追蹤你的許可，也從不讀取你 iPhone 的廣告識別碼。只有在你同意時，App 才會將匿名使用統計傳送給 PostHog，並在 iPhone 上把你的安裝和你點選的合作夥伴連結告知 Meta，以衡量我們的廣告成效（第 6 節）。我們的網站只會載入 Travelpayouts 的指令碼、刪除帳號頁面上的 Google 登入，並在下載頁面上載入第 6 節所述的造訪計數器以及（在 /app/ 上，若你接受）Google Analytics。</li>
+        <li>App 不顯示廣告，從不請求追蹤你的許可，也從不讀取你 iPhone 的廣告識別碼。只有在你同意時，App 才會將匿名使用統計傳送給 PostHog，並在 iPhone 上把你的安裝、你開啟 App 的情況和你點選的合作夥伴連結告知 Meta，以衡量我們的廣告成效（第 6 節）。我們的網站只會載入 Travelpayouts 的指令碼、刪除帳號頁面上的 Google 登入，並在下載頁面上載入第 6 節所述的造訪計數器以及（在 /app/ 上，若你接受）Google Analytics。</li>
         <li>App 不會跨其他公司的 App 或網站追蹤你。</li>
         <li>我們不會出售或出租你的個人資料，只會依照本政策所述的方式分享。你的共享行程只有其中的成員看得到。</li>
         <li>我們的帳號伺服器只會保存你的帳號、你的備份和你的共享行程（第 3 至 5 節）。我們的地點伺服器會提供 App 顯示 Google 地點資訊卡所需的金鑰、將 Google 地點和飯店的請求轉送給 Google、在你刪除以「使用 Apple 登入」建立的帳號時請 Apple 撤銷 App 的存取權，並計算我們網站下載頁面的造訪次數；它不會保存你的旅程、你的飯店搜尋，或任何來自 Apple 的代碼或權杖。</li>
