@@ -52,7 +52,9 @@ var N2GText = (function () {
     it: '/it/privacy/', ko: '/ko/privacy/', zh: '/zh-hant/privacy/' };
   var CITIES = { Tokyo: { de: 'Tokio', ko: '도쿄', zh: '東京' }, Kyoto: { ko: '교토', zh: '京都' }, Osaka: { ko: '오사카', zh: '大阪' },
     Nara: { ko: '나라', zh: '奈良' }, Kamakura: { ko: '가마쿠라', zh: '鎌倉' }, Yokohama: { ko: '요코하마', zh: '橫濱' },
-    Hiroshima: { ko: '히로시마', zh: '廣島' } };
+    Hiroshima: { ko: '히로시마', zh: '廣島' }, Hakone: { ko: '하코네', zh: '箱根' }, Kawaguchiko: { ko: '가와구치코', zh: '河口湖' },
+    Nikko: { ko: '닛코', zh: '日光' }, Miyajima: { ko: '미야지마', zh: '宮島' }, Kanazawa: { ko: '가나자와', zh: '金澤' },
+    Takayama: { ko: '다카야마', zh: '高山' } };
   var PATTERNS = [
     [/^Your (\w+) route$/, { fr: 'Ton itinéraire à {c}', de: 'Deine Route in {c}', it: 'Il tuo itinerario a {c}', ko: '{c} 여행 경로', zh: '你的{c}路線' }],
     [/^What to see in (\w+)$/, { fr: 'Que voir à {c}', de: 'Sehenswertes in {c}', it: 'Cosa vedere a {c}', ko: '{c}에서 볼 곳', zh: '{c}必看景點' }]
