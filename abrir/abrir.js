@@ -100,7 +100,8 @@ var N2GText = (function () {
     'When are you going to Japan?': { fr: 'Quand pars-tu au Japon\u00a0?', de: 'Wann reist du nach Japan?', it: 'Quando vai in Giappone?', ko: '언제 일본에 가나요?', zh: '你什麼時候去日本？' },
     'Questions and answers': { fr: 'Questions et réponses', de: 'Fragen und Antworten', it: 'Domande e risposte', ko: '자주 묻는 질문', zh: '常見問題' },
     'My routes': { fr: 'Mes itinéraires', de: 'Meine Routen', it: 'I miei itinerari', ko: '나의 경로', zh: '我的路線' },
-    'Explore Japan': { fr: 'Explore le Japon', de: 'Entdecke Japan', it: 'Esplora il Giappone', ko: '일본 둘러보기', zh: '探索日本' }
+    'Explore Japan': { fr: 'Explore le Japon', de: 'Entdecke Japan', it: 'Esplora il Giappone', ko: '일본 둘러보기', zh: '探索日本' },
+    'Your plan for today in Japan': { fr: 'Ton programme du jour au Japon', de: 'Dein Plan für heute in Japan', it: 'Il tuo piano di oggi in Giappone', ko: '일본에서의 오늘 일정', zh: '你今天在日本的行程' }
   };
   // The 404 page for any other address.
   var MISSING = {
