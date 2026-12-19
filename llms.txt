@@ -1,8 +1,8 @@
 # Nippon2Go
 
-> Nippon2Go is a free Japan trip planner app for iPhone (iOS 17+) and Android, in English, Spanish, French, German, Italian, Korean and Traditional Chinese. It has 125+ hand-picked places in Tokyo, Kyoto, Osaka, Nara, Kamakura, Yokohama and Hiroshima, works out how many days to spend in each city, builds day-by-day routes with walking and train times, and includes booking links, a pre-trip checklist and shared trips.
+> Nippon2Go is a free Japan trip planner app for iPhone (iOS 17+) and Android, in English, Spanish, French, German, Italian, Korean and Traditional Chinese. It has 125+ hand-picked places in Tokyo, Kyoto, Osaka, Nara, Kamakura, Yokohama and Hiroshima, works out how many days to spend in each city, builds day-by-day routes with walking and train times, and includes booking links (hotels on Trip.com, activities and tickets on Klook, a Japan eSIM from Airalo, flights on Skyscanner), a pre-trip checklist, trip reminders and shared trips.
 
-The guides below use the app's own data: its must-see days per city, its visit-time estimates and its train times and fares (usual timetable, one adult, one way, rounded).
+The guides below use the app's own data: its must-see days per city, its visit-time estimates and its train times and fares (usual timetable, one adult, one way, rounded). The month-by-month guide uses the app's “When to go?” data: Tokyo's weather from the Japan Meteorological Agency (1991–2020 averages), the usual cherry blossom and autumn leaf dates, and the holidays that fill Japan up.
 
 ## Guides (English)
 
@@ -16,6 +16,8 @@ The guides below use the app's own data: its must-see days per city, its visit-t
 - [Hiroshima and Miyajima: a 2-Day Itinerary](https://nippon2go.com/guides/hiroshima/): Hiroshima and Miyajima in 2 days: Peace Park, the Atomic Bomb Dome, the museum, the great torii of Itsukushima and Mt Misen. With the Nippon2Go route.
 - [Kamakura Day Trip: the Great Buddha and Temples](https://nippon2go.com/guides/kamakura/): Kamakura in a day from Tokyo: the Great Buddha, Hase-dera, Tsurugaoka Hachiman-gū, Komachi Street and the Enoden coast. What to see and how to get there.
 - [Things to Do in Yokohama: Harbour and Chinatown](https://nippon2go.com/guides/yokohama/): What to see in Yokohama, half an hour from Tokyo: Minato Mirai, the Red Brick Warehouse, the Cup Noodles Museum, Chinatown and Sankei-en Garden.
+- [Best Time to Visit Japan, Month by Month](https://nippon2go.com/guides/best-time-to-visit-japan/): Each month in Japan: cherry blossoms (late March and early April in Tokyo, Kyoto and Osaka), autumn leaves (late November and early December), snow, the June rainy season, typhoons, peak and low season, Tokyo's average high, low and rain, and the holidays to avoid (New Year, Golden Week, Obon).
+- [Japan eSIM: mobile data the moment you land](https://nippon2go.com/guides/japan-esim/): How to choose, install and switch on an eSIM for Japan, how much data you need, eSIM vs pocket Wi‑Fi, and Airalo's code NEWTOAIRALO15 (15% off a first eSIM for new customers, until 31 December 2027).
 
 ## Guías (español)
 
@@ -29,12 +31,16 @@ The guides below use the app's own data: its must-see days per city, its visit-t
 - [Qué ver en Hiroshima y Miyajima: ruta de 2 días](https://nippon2go.com/es/guias/hiroshima/)
 - [Qué ver en Kamakura en un día: el Gran Buda](https://nippon2go.com/es/guias/kamakura/)
 - [Qué ver en Yokohama: puerto y barrio chino](https://nippon2go.com/es/guias/yokohama/)
+- [Cuándo ir a Japón: mes a mes, sakura, koyo y temporada alta](https://nippon2go.com/es/guias/cuando-ir-a-japon/)
+- [eSIM para Japón: cómo elegirla, instalarla y activarla](https://nippon2go.com/es/guias/esim-japon/)
 
 ## Other languages
 
-- [Guides en français](https://nippon2go.com/fr/guides/)
-- [Reiseführer auf Deutsch](https://nippon2go.com/de/reisefuehrer/)
-- [Guide in italiano](https://nippon2go.com/it/guide/)
+- [Guides en français](https://nippon2go.com/fr/guides/): [Quand partir au Japon](https://nippon2go.com/fr/guides/quand-partir-au-japon/), [eSIM pour le Japon](https://nippon2go.com/fr/guides/esim-japon/)
+- [Reiseführer auf Deutsch](https://nippon2go.com/de/reisefuehrer/): [Beste Reisezeit für Japan](https://nippon2go.com/de/reisefuehrer/beste-reisezeit-japan/), [eSIM für Japan](https://nippon2go.com/de/reisefuehrer/esim-japan/)
+- [Guide in italiano](https://nippon2go.com/it/guide/): [Quando andare in Giappone](https://nippon2go.com/it/guide/quando-andare-in-giappone/), [eSIM per il Giappone](https://nippon2go.com/it/guide/esim-giappone/)
+- [한국어 일본 여행 가이드](https://nippon2go.com/ko/guides/): [도쿄](https://nippon2go.com/ko/guides/tokyo/), [교토](https://nippon2go.com/ko/guides/kyoto/), [오사카](https://nippon2go.com/ko/guides/osaka/), [10일 일정](https://nippon2go.com/ko/guides/japan-10-days/), [15일 일정](https://nippon2go.com/ko/guides/japan-15-days/), [월별 일본 여행 시기](https://nippon2go.com/ko/guides/best-time-to-visit-japan/), [일본 eSIM](https://nippon2go.com/ko/guides/japan-esim/)
+- [繁體中文日本旅遊指南](https://nippon2go.com/zh-hant/guides/): [東京](https://nippon2go.com/zh-hant/guides/tokyo/), [京都](https://nippon2go.com/zh-hant/guides/kyoto/), [大阪](https://nippon2go.com/zh-hant/guides/osaka/), [10 天行程](https://nippon2go.com/zh-hant/guides/japan-10-days/), [15 天行程](https://nippon2go.com/zh-hant/guides/japan-15-days/), [何時去日本](https://nippon2go.com/zh-hant/guides/best-time-to-visit-japan/), [日本 eSIM](https://nippon2go.com/zh-hant/guides/japan-esim/)
 
 ## The app
 

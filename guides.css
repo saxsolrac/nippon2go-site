@@ -82,3 +82,24 @@
   .day { padding-left: 14px; }
   .callout { padding: 18px; }
 }
+
+/* «When to go» month by month: summary, table, questions and sources. */
+.summary { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
+.summary b { color: var(--text); }
+.table-wrap { overflow-x: auto; margin: 12px 0 8px; -webkit-overflow-scrolling: touch; }
+.months { width: 100%; border-collapse: collapse; font-size: 15px; }
+.months th, .months td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.months thead th { color: var(--muted); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.months tbody th a { color: var(--text); font-weight: 600; text-decoration: none; }
+.months td:nth-child(3), .months td:nth-child(4) { white-space: nowrap; }
+.months .season-high { color: var(--accent); font-weight: 600; }
+.faq h3 { font-size: 18px; margin: 22px 0 6px; line-height: 1.35; }
+.faq p { margin: 0; color: var(--muted); }
+.sources { font-size: 14px; color: var(--muted); padding-left: 18px; }
+.sources a { color: var(--muted); }
+.steps { padding-left: 22px; }
+.steps li { margin: 6px 0; }
+.code-box { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; letter-spacing: .04em; background: var(--surface); border: 1px dashed var(--accent); border-radius: 10px; padding: 4px 10px; }
+.offer { margin: 20px 0; }
+.offer p + p { margin-top: 10px; }
+.offer .city-link { font-size: 16px; }
