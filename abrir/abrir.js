@@ -2,8 +2,13 @@
 // app before this page loads (/.well-known/apple-app-site-association and assetlinks.json). Here the app isn't
 // installed, or the link was opened inside another app's browser: like /go/, each phone goes to its store as soon as
 // the page has loaded, tagged with the link (App Store campaign and Google Play referrer "abrir-rutas-kioto"), and the
-// page keeps the buttons for Back and for computers. In the app's 7 languages, from the browser's. No cookies, nothing
-// counted.
+// page keeps the buttons for Back and for computers. In the app's 7 languages, from the browser's. No cookies.
+// A link from a share card carries its own campaign, /abrir/rutas/kioto/?c=tarjeta-ruta: a valid c (a-z 0-9 -, up to
+// the App Store's 30 characters) is the App Store campaign and Google Play's utm_campaign instead of the path; any other
+// c is ignored, as before. Android's way out of an in-app browser hands the app the same ?c=, as Safari does on iOS.
+// Each visit and store-button tap is counted like /go/'s, on our own server and without cookies, with only which card
+// brought it from a closed list (tarjeta-ruta, tarjeta-viaje, tarjeta-cuenta, tarjeta-dia, other or none), never the c
+// itself, so any text put in c stays out of the counts.
 // Inside Instagram, TikTok or Facebook the link loads in that app's own browser, which never hands it to the app (tested
 // on an iPhone with an Instagram story, 25/11/2026): there the page doesn't go to the store. On iOS it says to use
 // ··· › «Abrir en el navegador externo», which opens Nippon2Go on the link's screen (tested the same day; a link to
@@ -14,8 +19,19 @@ var N2GLink = (function () {
     var parts = String(path).toLowerCase().split('/').filter(Boolean);
     return parts.join('-').replace(/[^a-z0-9-]/g, '').slice(0, 30) || 'abrir';
   }
-  function links(path) {
-    var ct = campaign(path);
+  // A share card's ?c= when it is valid as it stands ("tarjeta-ruta"), else ''.
+  function code(search) {
+    var c = new URLSearchParams(search || '').get('c');
+    return c && /^[a-z0-9-]{1,30}$/.test(c) ? c : '';
+  }
+  // What the counter gets: one of a closed list, never the c itself.
+  function card(search) {
+    var c = code(search);
+    if (!c) return 'none';
+    return /^tarjeta-(ruta|viaje|cuenta|dia)$/.test(c) ? c : 'other';
+  }
+  function links(path, search) {
+    var ct = code(search) || campaign(path);
     return {
       appStore: 'https://apps.apple.com/app/apple-store/id6818258413?pt=129547332&ct=' + ct + '&mt=8',
       play: 'https://play.google.com/store/apps/details?id=com.nippon2go.app&referrer=' +
@@ -39,7 +55,7 @@ var N2GLink = (function () {
     return 'intent://nippon2go.com' + path + hash + '#Intent;scheme=https;package=com.nippon2go.app;S.browser_fallback_url=' +
       encodeURIComponent(play) + ';end';
   }
-  return { campaign: campaign, links: links, platform: platform, inApp: inApp, intent: intent };
+  return { campaign: campaign, code: code, card: card, links: links, platform: platform, inApp: inApp, intent: intent };
 })();
 
 // The texts in the app's 7 languages: Spanish in the HTML, English in data-en, the other five here, keyed by the
@@ -167,12 +183,35 @@ document.addEventListener('DOMContentLoaded', function () { N2GText.apply(N2GTex
 (function () {
   // Also loaded by the site's 404.html, where only addresses under /abrir/ go to the store.
   if (!/^\/abrir(\/|$)/i.test(location.pathname)) return;
-  var l = N2GLink.links(location.pathname);
+  var l = N2GLink.links(location.pathname, location.search);
   var p = N2GLink.platform(navigator.userAgent || '', navigator.platform || '', navigator.maxTouchPoints || 0);
   var url = p === 'ios' ? l.appStore : p === 'android' ? l.play : null;
   // Back from a store page that loaded inside an in-app browser: show the buttons instead of going there again.
   var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   var back = nav && nav.type === 'back_forward';
+
+  // The same anonymous count as /go/, with navigator.sendBeacon to our own server: no cookies and nothing saved on the
+  // device. The server refuses anything not sent from nippon2go.com, so a local copy counts nothing. Page "abrir",
+  // the event (visit, app_store or google_play) and the card from N2GLink.card; not the path or the c. Back from the
+  // store isn't a new visit, so it isn't counted again. The server counts a page only once it is in its list
+  // (places-proxy WEB_PAGES, which needs "abrir" and the card); until then it answers 400.
+  (function () {
+    var COUNTER = 'https://nippon2go-places-820725286359.europe-southwest1.run.app/v1/web/event';
+    var card = N2GLink.card(location.search);
+    function count(event) {
+      if (!navigator.sendBeacon) return;
+      try {
+        navigator.sendBeacon(COUNTER + '?page=abrir&event=' + event + '&card=' + card);
+      } catch (e) {}
+    }
+    // Right away, before the store: a beacon still goes out once the page has gone.
+    if (!back) count('visit');
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[data-store]');
+      if (link) count(link.getAttribute('data-store'));
+    });
+  })();
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelector('[data-store="app_store"]').href = l.appStore;
     document.querySelector('[data-store="google_play"]').href = l.play;
@@ -209,7 +248,8 @@ document.addEventListener('DOMContentLoaded', function () { N2GText.apply(N2GTex
       if (p === 'android') {
         var a = document.createElement('a');
         a.className = 'button';
-        a.href = N2GLink.intent(location.pathname, location.hash, l.play);
+        var c = N2GLink.code(location.search);
+        a.href = N2GLink.intent(location.pathname + (c ? '?c=' + c : ''), location.hash, l.play);
         a.textContent = N2GText.say('Open in the app', lang);
         box.appendChild(a);
         return;
