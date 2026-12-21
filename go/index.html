@@ -4,13 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nippon2Go – Descarga la app</title>
-  <!-- Link for paid ads: sends each phone straight to its store with the ad's own campaign tag, skipping the
-       /app/ landing page.
-       Usage: nippon2go.com/go/?c=presentadora → App Store ct=ig-ad-presentadora, Play utm_campaign the same.
-       c: up to 24 characters (a-z 0-9 -), one per promotion; Apple shows a campaign only from 5 first downloads.
-       Add &lang=en for an English ad. No cookies and no Google Analytics: like /app/, our own server only counts
-       each visit and store-button tap (page "go"), here with the link's code c, so the bio links and each ad can
-       be counted apart even when Apple shows no campaign; kept out of search. -->
+  <!-- Download link for our ads and our own channels: sends each phone straight to its store with the link's
+       campaign tag, skipping the /app/ landing page.
+       Usage: an ad, nippon2go.com/go/?c=presentadora → App Store ct=ig-ad-presentadora, Play utm_campaign the
+       same with utm_source=instagram and utm_medium=paid. Our organic channels go by the code's first part (see
+       ORGANIC below): ?c=yt-ss27-desc → ct=yt-ss27-desc, Play utm_source=youtube and utm_medium=organic. The
+       Instagram bio and story links (bio, bio-en, story, story-en) keep ct=ig-ad-bio and so on, so their App
+       Store series go on, with utm_source=instagram and utm_medium=organic in Play.
+       c: up to 24 characters (a-z 0-9 -), one per promotion or channel; Apple shows a campaign only from 5 first
+       downloads. Add &lang=en for an English link. No cookies and no Google Analytics: like /app/, our own server
+       only counts each visit and store-button tap (page "go"), here with the link's code c, so each link can be
+       counted apart even when Apple shows no campaign; kept out of search. -->
   <meta name="robots" content="noindex">
   <script>
     // Sends a phone to its store as soon as the page has loaded; anything else just sees the buttons.
@@ -19,20 +23,30 @@
       function code(search) {
         return (new URLSearchParams(search).get('c') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
       }
-      function token(search) {
-        // 'ig-ad-' + c stays within the App Store's 30-character campaign-token limit.
+      // Our own organic channels, by the code's first part: the code alone (yt) or before a dash (yt-ss27-desc).
+      // Any other code is an ad, tagged instagram / paid as before.
+      var ORGANIC = {
+        bio: 'instagram', story: 'instagram', yt: 'youtube', tt: 'tiktok', th: 'threads', fb: 'facebook',
+        wa: 'whatsapp', lv: 'losviajeros', rd: 'reddit', col: 'colaboracion'
+      };
+      function tags(search) {
         var c = code(search);
-        return c ? 'ig-ad-' + c : 'ig-ad';
+        var first = c.split('-')[0];
+        var source = Object.prototype.hasOwnProperty.call(ORGANIC, first) ? ORGANIC[first] : null;
+        // 'ig-ad-' + c stays within the App Store's 30-character campaign-token limit. Instagram's own links
+        // keep that name so their series go on; the other channels use the bare code (yt-ss27-desc).
+        if (!source) return { ct: c ? 'ig-ad-' + c : 'ig-ad', source: 'instagram', medium: 'paid' };
+        return { ct: source === 'instagram' ? 'ig-ad-' + c : c, source: source, medium: 'organic' };
       }
       function links(search) {
         var params = new URLSearchParams(search);
         var en = params.get('lang') === 'en';
-        var ct = token(search);
+        var t = tags(search);
         return {
           en: en,
-          appStore: 'https://apps.apple.com/' + (en ? 'us' : 'es') + '/app/apple-store/id6818258413?pt=129547332&ct=' + ct + '&mt=8',
+          appStore: 'https://apps.apple.com/' + (en ? 'us' : 'es') + '/app/apple-store/id6818258413?pt=129547332&ct=' + t.ct + '&mt=8',
           play: 'https://play.google.com/store/apps/details?id=com.nippon2go.app&referrer=' +
-            encodeURIComponent('utm_source=instagram&utm_medium=paid&utm_campaign=' + ct)
+            encodeURIComponent('utm_source=' + t.source + '&utm_medium=' + t.medium + '&utm_campaign=' + t.ct)
         };
       }
       // iPadOS reports itself as a Mac, so a touch screen on "MacIntel" counts as iOS too.
@@ -46,13 +60,14 @@
         var p = platform(ua, navPlatform, touchPoints);
         return p === 'ios' ? l.appStore : p === 'android' ? l.play : null;
       }
-      return { links: links, platform: platform, target: target, code: code };
+      return { links: links, platform: platform, target: target, code: code, tags: tags };
     })();
     // The same anonymous count as /app/ (app/landing.js), sent with navigator.sendBeacon to our own server:
     // no cookies and nothing saved on the device. The server logs only the page and the event, and refuses
     // anything not sent from nippon2go.com, so a local copy of this page counts nothing. The link's code (c)
     // rides along in the address: the server ignores it, but Google Cloud's request log keeps it for 30 days,
-    // which is where visits per link are counted.
+    // which is where visits per link are counted. A daily copy keeps only the totals per link (BigQuery
+    // medicion.go_diario).
     (function () {
       var COUNTER = 'https://nippon2go-places-820725286359.europe-southwest1.run.app/v1/web/event';
       var c = N2G.code(location.search);
