@@ -14,9 +14,9 @@
 //   language (its Core.json and Catalog.json); an unknown city is shown as it came.
 // - In the app's 7 languages, from the browser's, as abrir.js picks it (English when it isn't one of the seven).
 //   French uses «tu», like the app, with a no-break space before ? ! : ; and inside « ».
-// - The store buttons go through /go/?c=seguidor, which sends each phone to its store and counts the taps without
-//   cookies; &lang= keeps /go/ in the reader's language (without it /go/ is in Spanish). Nothing else is counted, no
-//   cookies, nothing stored on the device.
+// - The store buttons (in index.html) go straight to the App Store (pt + ct=seguidor) and Google Play
+//   (utm_source=nippon2go, utm_medium=follow_link, utm_campaign=seguidor), not through /go/, the paid-ads link, so
+//   the stores count these installs apart. Nothing is counted here, no cookies, nothing stored on the device.
 // - Errors: 404 (follow_not_found, and the {"error":"not_found"} production gives until the server has the route) and
 //   410 (revoked or expired) say the link no longer works, as does a link without a valid code; 429, a server error or
 //   no network offer «Reintentar».
@@ -242,9 +242,6 @@
   $('cta').textContent = T.cta;
   $('retry').textContent = T.retry;
   $('bar').setAttribute('aria-label', T.cities);
-  Array.prototype.forEach.call(document.querySelectorAll('.stores a'), function (a) {
-    a.href = '/go/?c=seguidor&lang=' + lang;
-  });
 
   function showState(kind) {
     $('trip').hidden = kind !== 'trip';
