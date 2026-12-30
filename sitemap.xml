@@ -254,7 +254,7 @@
   </url>
   <url>
     <loc>https://nippon2go.com/es/guias/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://nippon2go.com/es/guias/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nippon2go.com/guides/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://nippon2go.com/fr/guides/"/>
@@ -794,7 +794,7 @@
   </url>
   <url>
     <loc>https://nippon2go.com/es/guias/japon-15-dias/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://nippon2go.com/es/guias/japon-15-dias/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nippon2go.com/guides/japan-15-days/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://nippon2go.com/fr/guides/japon-15-jours/"/>
@@ -1154,7 +1154,7 @@
   </url>
   <url>
     <loc>https://nippon2go.com/es/guias/cuando-ir-a-japon/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="es" href="https://nippon2go.com/es/guias/cuando-ir-a-japon/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nippon2go.com/guides/best-time-to-visit-japan/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://nippon2go.com/fr/guides/quand-partir-au-japon/"/>
@@ -1259,5 +1259,9 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://nippon2go.com/ko/guides/japan-esim/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nippon2go.com/zh-hant/guides/japan-esim/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nippon2go.com/guides/japan-esim/"/>
+  </url>
+  <url>
+    <loc>https://nippon2go.com/es/guias/japon-semana-santa-2027/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

@@ -31,6 +31,7 @@ The guides below use the app's own data: its must-see days per city, its visit-t
 - [Qué ver en Hiroshima y Miyajima: ruta de 2 días](https://nippon2go.com/es/guias/hiroshima/)
 - [Qué ver en Kamakura en un día: el Gran Buda](https://nippon2go.com/es/guias/kamakura/)
 - [Qué ver en Yokohama: puerto y barrio chino](https://nippon2go.com/es/guias/yokohama/)
+- [Viaje a Japón en Semana Santa 2027: 15 días con los cerezos en flor](https://nippon2go.com/es/guias/japon-semana-santa-2027/): fechas de floración previstas y medias de Tokio, Osaka, Kioto y Nara, ruta día a día del 20 de marzo al 3 de abril de 2027, y trenes y entradas con su precio en euros.
 - [Cuándo ir a Japón: mes a mes, sakura, koyo y temporada alta](https://nippon2go.com/es/guias/cuando-ir-a-japon/)
 - [eSIM para Japón: cómo elegirla, instalarla y activarla](https://nippon2go.com/es/guias/esim-japon/)
 
