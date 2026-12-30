@@ -125,3 +125,14 @@
 .day-note { margin: 10px 0 0; }
 .app-links { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .app-links .open-in-app { margin-top: 0; padding: 6px 0; font-size: 16px; }
+
+/* «Cherry blossom 2027»: the bloom chart. */
+.bloom svg { background: var(--surface); }
+.bloom-grid { stroke: var(--border); stroke-width: 2; }
+.bloom-date { font-size: 21px; font-weight: 600; fill: var(--muted); }
+.bloom-city { font-size: 25px; font-weight: 700; fill: var(--text); }
+.bloom-bar { fill: color-mix(in srgb, #f08cae 55%, var(--surface)); }
+.bloom-full { fill: var(--accent); }
+.bloom-avg { stroke: var(--navy); stroke-width: 4; stroke-linecap: round; }
+.years, .years b { display: block; }
+.years + .years { margin-top: 8px; }
