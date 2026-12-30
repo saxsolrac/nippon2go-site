@@ -136,3 +136,4 @@
 .bloom-avg { stroke: var(--navy); stroke-width: 4; stroke-linecap: round; }
 .years, .years b { display: block; }
 .years + .years { margin-top: 8px; }
+.years b, .nw { white-space: nowrap; }
