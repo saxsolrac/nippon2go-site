@@ -1,6 +1,6 @@
 # Nippon2Go
 
-> Nippon2Go is a free Japan trip planner app for iPhone (iOS 17+) and Android, in English, Spanish, French, German, Italian, Korean and Traditional Chinese. It has 125+ hand-picked places in Tokyo, Kyoto, Osaka, Nara, Kamakura, Yokohama and Hiroshima, works out how many days to spend in each city, builds day-by-day routes with walking and train times, and includes booking links (hotels on Trip.com, activities and tickets on Klook, a Japan eSIM from Airalo, flights on Skyscanner), a pre-trip checklist, trip reminders and shared trips.
+> Nippon2Go is a free Japan trip planner app for iPhone (iOS 17+) and Android, in English, Spanish, French, German, Italian, Korean and Traditional Chinese. It has 150+ hand-picked places in Tokyo, Kyoto, Osaka, Nara, Kamakura, Yokohama, Hiroshima, Miyajima, Kanazawa, Takayama, Hakone, Nikko and the Mt Fuji area, works out how many days to spend in each city, builds day-by-day routes with walking and train times, and includes booking links (hotels on Trip.com, activities and tickets on Klook, a Japan eSIM from Airalo, flights on Skyscanner), a pre-trip checklist, trip reminders and shared trips.
 
 The guides below use the app's own data: its must-see days per city, its visit-time estimates and its train times and fares (usual timetable, one adult, one way, rounded). The month-by-month guide uses the app's “When to go?” data: Tokyo's weather from the Japan Meteorological Agency (1991–2020 averages), the usual cherry blossom and autumn leaf dates, and the holidays that fill Japan up.
 
